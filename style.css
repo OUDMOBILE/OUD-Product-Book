@@ -1,0 +1,45 @@
+:root{
+  --bg:#f4f4f4;--card:#fff;--text:#111;--muted:#707070;--line:#dedede;
+  --accent:#111;--danger:#b42318;--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.app{max-width:900px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+h1{margin:2px 0;font-size:28px}.eyebrow{font-size:11px;letter-spacing:1.8px;color:var(--muted);font-weight:800}
+.icon-btn,.close-btn{border:0;background:var(--card);border-radius:50%;width:44px;height:44px}
+.toolbar{display:grid;grid-template-columns:1fr 160px;gap:10px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#555}
+.summary{display:flex;gap:12px;margin:16px 0}
+.summary div{background:#111;color:white;border-radius:15px;padding:12px 18px;display:flex;flex-direction:column;min-width:110px}
+.summary strong{font-size:22px}.summary span{font-size:12px;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.image-wrap{aspect-ratio:1/1;background:#ececec;display:flex;align-items:center;justify-content:center}
+.product-image{width:100%;height:100%;object-fit:cover}
+.card-body{padding:13px}.category-pill{font-size:10px;font-weight:800;background:#eee;padding:5px 8px;border-radius:99px}
+.product-name{font-size:17px;margin:10px 0 3px}.model{font-size:12px;color:var(--muted);margin:0 0 12px}
+.price-row{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-top:10px}
+.price-row span{font-size:11px;color:var(--muted)}.selling-price{font-size:19px}.purchase-price{font-size:11px;color:var(--muted)}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(12px);display:flex;gap:10px;justify-content:center;border-top:1px solid var(--line)}
+.bottom-nav button{max-width:420px}
+button,.file-btn{border:1px solid var(--line);border-radius:13px;padding:13px 16px;background:#fff;font-weight:700;text-align:center}
+.primary{background:#111;color:#fff;border-color:#111;flex:1}.danger{background:#fff0f0;color:var(--danger);border-color:#ffc9c9}
+dialog{width:min(560px,calc(100% - 24px));border:0;border-radius:22px;padding:20px;max-height:88vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.dialog-head h2{margin:0}
+form label{display:block;font-weight:700;font-size:13px;margin:12px 0}form label input,form label textarea{margin-top:6px;font-weight:400}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:10px;margin-top:16px}
+.preview{width:100%;max-height:220px;object-fit:contain;border-radius:14px;background:#eee}
+.settings-section{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:10px}.settings-section h3{margin:0}.warning{font-size:13px;color:#694c00}
+.lock-screen{min-height:100svh;display:grid;place-items:center;padding:20px;background:#111}
+.lock-card{background:#fff;border-radius:26px;padding:30px;width:min(360px,100%);text-align:center}
+.brand-mark{font-size:42px;font-weight:1000;letter-spacing:4px}.lock-card h1{margin:5px}.lock-card p{color:var(--muted)}
+.lock-card input,.lock-card button{margin-top:12px}.lock-card small{display:block;margin-top:12px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:500px){.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-body{padding:11px}.product-name{font-size:15px}}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OUD Products" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <title>OUD Product Book</title>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="brand-mark">OUD</div>
+      <h1>Product Book</h1>
+      <p>Private Catalogue</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN" />
+      <button id="unlockBtn" class="primary">Unlock</button>
+      <small>Default PIN: 1234</small>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header>
+      <div>
+        <div class="eyebrow">PRIVATE CATALOGUE</div>
+        <h1>OUD Product Book</h1>
+      </div>
+      <button id="lockBtn" class="icon-btn" aria-label="Lock">🔒</button>
+    </header>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search product or model..." />
+      <select id="categoryFilter"><option value="">All Categories</option></select>
+    </section>
+
+    <section class="summary">
+      <div><strong id="productCount">0</strong><span>Products</span></div>
+      <div><strong id="categoryCount">0</strong><span>Categories</span></div>
+    </section>
+
+    <main id="productGrid" class="grid"></main>
+    <div id="emptyState" class="empty hidden">No product found.</div>
+
+    <nav class="bottom-nav">
+      <button id="addBtn" class="primary">＋ Add Product</button>
+      <button id="settingsBtn">⚙️ Settings</button>
+    </nav>
+  </div>
+
+  <dialog id="productDialog">
+    <form id="productForm" method="dialog">
+      <div class="dialog-head">
+        <h2 id="formTitle">Add Product</h2>
+        <button type="button" class="close-btn" data-close="productDialog">✕</button>
+      </div>
+      <input type="hidden" id="productId" />
+      <label>Product Image
+        <input id="imageInput" type="file" accept="image/*" />
+      </label>
+      <img id="imagePreview" class="preview hidden" alt="Preview" />
+      <label>Product Name
+        <input id="nameInput" required placeholder="Example: Flash-X Charger" />
+      </label>
+      <label>Model Number
+        <input id="modelInput" placeholder="Example: OD-CH-5001" />
+      </label>
+      <label>Category
+        <input id="categoryInput" required placeholder="Example: Charger" />
+      </label>
+      <div class="two-col">
+        <label>Purchase Price
+          <input id="purchaseInput" type="number" min="0" step="0.01" placeholder="₹" />
+        </label>
+        <label>Selling Price
+          <input id="sellingInput" type="number" min="0" step="0.01" required placeholder="₹" />
+        </label>
+      </div>
+      <label>Notes
+        <textarea id="notesInput" rows="3" placeholder="Optional details"></textarea>
+      </label>
+      <div class="actions">
+        <button type="button" class="danger hidden" id="deleteBtn">Delete</button>
+        <button type="submit" class="primary">Save Product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <div class="dialog-head">
+      <h2>Settings & Backup</h2>
+      <button type="button" class="close-btn" data-close="settingsDialog">✕</button>
+    </div>
+    <section class="settings-section">
+      <h3>Change PIN</h3>
+      <input id="newPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="New 4–6 digit PIN" />
+      <button id="changePinBtn">Change PIN</button>
+    </section>
+    <section class="settings-section">
+      <h3>Backup</h3>
+      <button id="exportBtn">Export Backup</button>
+      <label class="file-btn">Import Backup
+        <input id="importInput" type="file" accept=".json,application/json" hidden />
+      </label>
+    </section>
+    <section class="settings-section warning">
+      <strong>Important:</strong> Data is saved on this iPhone/browser. Export a backup regularly.
+    </section>
+  </dialog>
+
+  <template id="productTemplate">
+    <article class="card">
+      <div class="image-wrap"><img class="product-image" alt="" /></div>
+      <div class="card-body">
+        <span class="category-pill"></span>
+        <h2 class="product-name"></h2>
+        <p class="model"></p>
+        <div class="price-row">
+          <span>Selling Price</span>
+          <strong class="selling-price"></strong>
+        </div>
+        <p class="purchase-price"></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
